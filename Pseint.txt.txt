@@ -1,0 +1,118 @@
+Algoritmo EXAMEN_DIAGNOSTICO
+	// VARIABLES
+	Definir OPCION_P, OPCION_T, metodo_p Como Entero
+	Definir precio, recargo, descuento, total Como Real
+	// ELECCIÓN DEL PRODUCTO
+	Escribir '========= TIENDA DE JUGOS ========='
+	Escribir '[1]. Jugo de Naranja'
+	Escribir '[2]. Jugo de Fresas'
+	Escribir '[3]. Jugo de Lúcuma'
+	Escribir '[4]. Jugo de Papaya'
+	Escribir '[5]. Jugo Surtido'
+	Escribir '[6]. Jugo de Piña'
+	Escribir 'Seleccione el producto [1-6]: '
+	Leer OPCION_P
+	// ELECCIÓN DEL TAMAÑO
+	Escribir '========= TAMAÑOS DISPONIBLES ========='
+	Escribir '[1]. Large'
+	Escribir '[2]. Medium'
+	Escribir '[3]. Small'
+	Escribir 'Seleccione el tamaño [1-3]: '
+	Leer OPCION_T
+	// PROCESO
+	Según OPCION_P Hacer
+		1:
+			Si (OPCION_T=1) Entonces
+				precio <- 15.50 // JUGO DE NARANJA
+			SiNo
+				Si (OPCION_T=2) Entonces
+					precio <- 12.00
+				SiNo
+					precio <- 10.50
+				FinSi
+			FinSi
+		2:
+			Si (OPCION_T=1) Entonces
+				precio <- 17.00 // JUGO DE FRESAS
+			SiNo
+				Si (OPCION_T=2) Entonces
+					precio <- 13.70
+				SiNo
+					precio <- 11.50
+				FinSi
+			FinSi
+		3:
+			Si (OPCION_T=1) Entonces
+				precio <- 14.20 // JUGO DE LÚCUMA
+			SiNo
+				Si (OPCION_T=2) Entonces
+					precio <- 11.50
+				SiNo
+					precio <- 9.70
+				FinSi
+			FinSi
+		4:
+			Si (OPCION_T=1) Entonces
+				precio <- 10.00 // JUGO DE PAPAYA
+			SiNo
+				Si (OPCION_T=2) Entonces
+					precio <- 8.50
+				SiNo
+					precio <- 6.50
+				FinSi
+			FinSi
+		5:
+			Si (OPCION_T=1) Entonces
+				precio <- 20.00 // JUGO SURTIDO
+			SiNo
+				Si (OPCION_T=2) Entonces
+					precio <- 17.00
+				SiNo
+					precio <- 15.00
+				FinSi
+			FinSi
+		6:
+			Si (OPCION_T=1) Entonces
+				precio <- 11.50 // JUGO DE PIÑA
+			SiNo
+				Si (OPCION_T=2) Entonces
+					precio <- 9.40
+				SiNo
+					precio <- 7.20
+				FinSi
+			FinSi
+		De Otro Modo:
+			Escribir 'Opción del producto no valido'
+	FinSegún
+	Escribir '=============================================='
+	Escribir 'Elección del producto y tamaño seleccionados'
+	Escribir 'Precio base S/ ', precio
+	// SELECCIÓN DEL METODO DE PAGO
+	Escribir 'Método de pago:'
+	Escribir '[1]. Efectivo (10% de descuento)'
+	Escribir '[2]. Electrónico (5% de recargo)'
+	Escribir 'Seleccione el método de pago [1-2]: '
+	Leer metodo_p
+	Si (metodo_p=1) Entonces
+		descuento <- precio*0.10
+	SiNo
+		Si (metodo_p=2) Entonces
+			recargo <- precio*0.05
+		SiNo
+			Escribir 'Método de pago no valido'
+		FinSi
+	FinSi
+	// BOLETA DE FACTURACIÓN
+	Escribir '========= BOLETA ========='
+	Escribir 'Precio del jugo: S/ ', precio
+	Si (metodo_p==1) Entonces
+		Escribir 'Descuento aplicado es S/ ', descuento
+	SiNo // MEDIO DE PAGO CON EFECTIVO
+		Si (metodo_p==2) Entonces
+			Escribir 'Recargo aplicado es S/ ', recargo
+		SiNo // MEDIO DE PAGO ELECTRÓNICO
+			Escribir 'Método de pago no valido'
+		FinSi
+	FinSi
+	Escribir "TOTAL A PAGAR: S/ ", total
+FinAlgoritmo
